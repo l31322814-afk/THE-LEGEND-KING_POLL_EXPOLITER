@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poll Exploiter UI - LEGEND KING</title>
+    <style>
+        /* Base styling for dark hacking aesthetic */
+        body {
+            background-color: #0d0006;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Container that mimics a clean mobile display wrapper */
+        .wrapper {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        /* Menu Icon styling exactly matching the image layout */
+        .menu-icon {
+            text-align: left;
+            font-size: 28px;
+            color: #ff0055;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* The main neon glowing box layout */
+        .container {
+            border: 3px solid #ff0055;
+            border-radius: 20px;
+            padding: 30px 20px;
+            background-color: #050002;
+            box-shadow: 0 0 15px #ff0055, inset 0 0 10px #ff0055;
+            box-sizing: border-box;
+            margin-bottom: 25px;
+        }
+
+        /* Title Grid / Structure styling */
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 8px #fff, 0 0 15px #ff0055;
+        }
+
+        /* Input layout container */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        /* Glowing text headings for inputs */
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ff3366;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sleek custom text inputs and select list fields */
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #000000;
+            border: 2px solid #ff0055;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: #555555;
+        }
+
+        /* Interactive UI Button */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ff0040;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff0040;
+            margin-top: 10px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #e6003a;
+            box-shadow: 0 0 20px #ff0040;
+        }
+
+        /* Terminal Logs simulation layout */
+        .terminal-logs {
+            background-color: #020001;
+            border: 1px solid #ff0055;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            color: #ff3366;
+            text-align: left;
+            max-height: 120px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        /* Footer credits containing the correct requested custom handle */
+        .footer {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 5px #ff0055;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Main Panel Top Menu Bar Icon -->
+        <div class="menu-icon">☰</div>
+
+        <!-- Interface Panel -->
+        <div class="container">
+            <div class="title">☠️ POLL<br>EXPLOITER v2.0 ☠️</div>
+
+            <!-- Link Entry Field -->
+            <div class="input-group">
+                <label>🔗 Paste WhatsApp Channel Link:</label>
+                <input type="text" value="Https://whatsapp.com/channel/0029VbCXi879sBIDA6IIEH1Y" id="channelLink">
+            </div>
+
+            <!-- Target Choice Selector Selection Dropdown -->
+            <div class="input-group">
+                <label>🎯 Target Option:</label>
+                <select id="targetOption">
+                    <option>Option A: Khan</option>
+                    <option>Option B</option>
+                    <option>Option C</option>
+                </select>
+            </div>
+
+            <!-- Numeric Votes Input Field Box Container -->
+            <div class="input-group">
+                <label>📊 Total Poll Votes To Inject:</label>
+                <input type="text" placeholder="e.g., 1000" id="voteCount">
+            </div>
+
+            <!-- Operation Start Click Event Trigger Handler Trigger Button -->
+            <button class="btn" onclick="startProcess()">Start Vote Injection</button>
+
+            <!-- Real-time Status Terminal Simulation Logs Screen Panel Wrapper -->
+            <div class="terminal-logs" id="logsBox"></div>
+        </div>
+
+        <!-- Custom Brand Identity Credits without header prefix tags -->
+        <div class="footer">LEGEND KING 👑</div>
+    </div>
+
+    <script>
+        // Custom animated JavaScript terminal simulation routine log setup
+        function startProcess() {
+            let link = document.getElementById('channelLink').value;
+            let votes = document.getElementById('voteCount').value;
+            let logsBox = document.getElementById('logsBox');
+            
+            if(link.trim() === "") {
+                alert("Please enter a WhatsApp Channel link!");
+                return;
+            }
+            if(votes.trim() === "" || isNaN(votes)) {
+                alert("Please enter a valid number of votes to inject!");
+                return;
+            }
+
+            // Clear box and display terminal layout panel graphics setup configuration 
+            logsBox.innerHTML = "";
+            logsBox.style.display = "block";
+            
+            let logLines = [
+                "> Connecting to secure network...",
+                "> Locating target channel...",
+                "> Channel verification handshake complete.",
+                "> Loading animation sequence...",
+                "> Simulating proxy routing for " + votes + " units...",
+                "> Operation finished successfully! (Template Simulation)"
+            ];
+
+            let index = 0;
+            function printLog() {
+                if(index < logLines.length) {
+                    logsBox.innerHTML += logLines[index] + "<br>";
+                    logsBox.scrollTop = logsBox.scrollHeight;
+                    index++;
+                    setTimeout(printLog, 800);
+                }
+            }
+            printLog();
+        }
+    </script>
+
+</body>
+</html>
